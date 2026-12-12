@@ -315,7 +315,9 @@ function showEbarPopup(group) {
       `<div class="pop-row"><i style="background:#FBBF24"></i>Solar PV<b>${kwhText(pv)}</b></div>` +
       `<div class="pop-row"><i style="background:#9C8CFB"></i>AC Output<b>${kwhText(load)}</b></div>`;
     if (charge || discharge) {
-      const net = charge >= discharge ? "+" + kwhText(charge) : "−" + kwhText(discharge);
+      // Net change over the bucket: a day both charges and discharges, so neither side alone is it.
+      const diff = charge - discharge;
+      const net = (diff >= 0 ? "+" : "−") + kwhText(Math.abs(diff));
       html += `<div class="pop-row"><i style="background:#34D399"></i>Battery<b>${net}</b></div>`;
     }
   }
